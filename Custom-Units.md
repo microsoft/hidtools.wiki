@@ -8,7 +8,7 @@ name = '...'
 unitName = [multiplier, exponent]
 ```
 
-### Example: meter
+# Example: meter
 Defines the unit `meter`, which is 100 `centimeter`.  This is declared by name = `meter`, multipler = 100, exponent = 1.
 
 ```toml
@@ -17,7 +17,7 @@ name = 'meter'
 centimeter = [100.0, 1.0]
 ```
 
-### Example: newton
+# Example: newton
 Defines the unit `newton`, expressed in SI units as [(kg ⋅ m ⋅ s⁻²)](https://en.wikipedia.org/wiki/Newton_(unit)).
 
 This is declared by first defining two additional units (for convience and re-usability), `kilogram` and `meter`, then `newton` as combination of `kilogram`, `meter` and `second`
@@ -38,7 +38,7 @@ meter = [1.0, 1.0]
 second = [1.0, -2.0]
 ```
 
-### Example: farad
+# Example: farad
 Defines the unit `farad`, expressed in SI units as [(kg⁻¹ ⋅ m⁻² ⋅ s⁴ ⋅ A²)](https://en.wikipedia.org/wiki/Farad)
 
 ```toml
