@@ -1,8 +1,6 @@
-
-## Sections
 Waratah sections are used to define relationships (i.e. reports/collections), controls and global state. All sections are instantiated using TOML Array-Tables, so composition is of the format `[[sectionname1.sectionname2.sectionname3]]`.  Intermediate sections must be defined, even if no keys are part of the section (i.e. cannot define `[[sectionname1.sectionname2.sectionname3]]`, without a preceding `[[sectionname1.sectionname2]]` definition.)
 
-### Section Structure:
+# Section Structure:
 ```toml
 [[relationshipSection1]]
 key1 = 'string'
@@ -22,7 +20,7 @@ key1 = 'string'
         key5 = true
 ```
 
-### Relationship Sections:
+## Relationship Sections:
 Realtionship sections are used to compose relationships between [report items](#report-items).  Each section permits/requires different child sections/keys; refer to individual definitions.
 - [`applicationCollection`](#applicationcollection)
 - [`logicalCollection`](#logicalcollection)
@@ -31,29 +29,29 @@ Realtionship sections are used to compose relationships between [report items](#
 - [`inputReport`](#inputreport)
 - [`outputReport`](#outputreport)
 
-### Item Sections:
+## Item Sections:
 Item sections describe HID report items, who's parameters can be modified with keys.  Different keys are permitted for each section.  No section may be defined as a child of an Item section, they are leaf/terminal sections.
 - [`arrayItem`](#arrayitem)
 - [`paddingItem`](#paddingitem)
 - [`variableItem`](#variableitem)
 
-### Extension Sections:
+## Extension Sections:
 All USB-IF HID-WG approved Usages and Units are in-built (as of the timing of last release).  To add unincorporated Usages/Units or custom Vendor Usages/Units, use the below sections to compose new Usages/Units so they will be recognized and encoded correctly.
 - [`unit`](#unit)
 - [`usagePage`](#usagepage)
 - [`usage`](#usage)
 
-### `applicationCollection`
+# `applicationCollection`
 Describes a single HID Application Collection, which corresponds to a single Windows HID device.  Multiple `[[applicationCollection]]` may be defined at the root, but cannot be composed of one another.
 
 An `[[applicationCollection]]` must have an associated [`usage`](#usageKey) key and at least 1 child report section.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `usage` | ❌ | Usage associated with this Application Collection.
 
-#### Permitted child sections
+## Permitted child sections
 
 | Section | Description |
 | ---     | ---  |
@@ -61,7 +59,7 @@ An `[[applicationCollection]]` must have an associated [`usage`](#usageKey) key 
 | `outputReport` | Output Report associated with this Application Collection.  Limited to 254 of this type across all Application Collections in the descriptor.
 | `featureReport` | Feature Report associated with this Application Collection.  Limited to 254 of this type across all Application Collections in the descriptor.
 
-#### Example:
+## Example
 
 ```toml
 [[applicationCollection]]
@@ -83,12 +81,12 @@ usage = ['Lighting And Illumination', 'LampArray']
     ...
 ```
 
-### `arrayItem`
+# `arrayItem`
 Describes a value that's an index into an array of Usages (i.e. an enumeration).  A non-zero value means the Usage at that index is asserted.  Since only assertion of a Usage is expressible, the  effective type of each Usage is a bool/Button.
 
 When `count` > 1, multiple Usages can be asserted simultaneously, with each value specifying a different index in the `usageRange`.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Additional |
 | ---     | ---      |---         |
 | [`count`](#count) | ✔️ | Report count of this item.  Defaults to 1 if absent.
@@ -96,13 +94,13 @@ When `count` > 1, multiple Usages can be asserted simultaneously, with each valu
 | `reportFlags` | ✔️ | If absent, default flags used.
 | `usageRange` | ❌ | Usages to include in this array.  Must be contiguous.
 
-#### Permitted child sections
+## Permitted child sections
 > No child sections permitted.
 
-#### Example:
+## Example:
 Simple Consumer Control device with a set of mechanically-linked radio buttons (i.e. can only assert a single button at a time, and assertion clears other buttons).  Here only one of three values will be asserted: Media Select Computer, Media Select DVD, or Media Select WWW.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Consumer', 'Consumer Control']
@@ -113,7 +111,7 @@ usage = ['Consumer', 'Consumer Control']
         usageRange = ['Consumer', 'Media Select Computer', 'Media Select WWW']
 ```
 
-##### Plain-text output:
+### Plain-text output:
 ```
 05-0C....UsagePage(Consumer[12])
 09-01....UsageId(Consumer Control[1])
@@ -131,7 +129,7 @@ A1-01....Collection(Application)
 C0.......EndCollection()
 ```
 
-### `featureReport`
+# `featureReport`
 Describes a single HID Feature Report.  Feature Reports contain data that are *not* to/from the user, but instead to/from the device (e.g. device settings, battery status, senor connection type).
 
 The Host must explicitly request a Feature Report from the device, or send a report to the device.  A device can never send a Feature Report without an explicit Host request (unlike an Input Report).
@@ -140,12 +138,12 @@ Can only ever be a child of an `[[applicationCollection]]` section, and can neve
 
 A `[[featureReport]]` must have at least 1 child section.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `id` | ✔️ | Unique id for this report, across all Feature Reports of all Application Collections. Will be auto-generated if missing.
 
-#### Permitted child sections
+## Permitted child sections
 
 | Section | Description |
 | ---     | ---  |
@@ -155,10 +153,10 @@ A `[[featureReport]]` must have at least 1 child section.
 | `physicalCollection` | HID Physical Collection.  No limit on number of this item.
 | `variableItem` | HID Variable Item.  No limit on number of this item.
 
-#### Example:
+## Example:
 Simple haptic controller (extract) with a single Feature Report describing supported WaveForms.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Haptics', 'Simple Haptic Controller']
@@ -175,7 +173,7 @@ usage = ['Haptics', 'Simple Haptic Controller']
             ...
 ```
 
-##### Plain-text Output:
+### Plain-text Output:
 ```
 05-0E.......UsagePage(Haptics[14])
 09-01.......UsageId(Simple Haptic Controller[1])
@@ -198,7 +196,7 @@ B1-03...........Feature(Constant, Variable, Absolute, NoWrap, Linear, PreferredS
 C0..........EndCollection()
 ```
 
-### `inputReport`
+# `inputReport`
 Describes a single HID Input Report.  Input Reports describe user-generated data sent **from** the Device to the Host.
 
 The Host can explicitly request any Input Report from the Device at any time.
@@ -207,12 +205,12 @@ Can only ever be a child of an `[[applicationCollection]]` section, and can neve
 
 An `[[inputReport]]` must have at least 1 child section.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `id` | ✔️ | Unique id for this report, across all Input Reports of all Application Collections. Will be auto-generated if missing.
 
-#### Permitted child sections
+## Permitted child sections
 
 | Section | Description |
 | ---     | ---  |
@@ -222,10 +220,10 @@ An `[[inputReport]]` must have at least 1 child section.
 | `physicalCollection` | HID Physical Collection.  No limit on number of this item.
 | `variableItem` | HID Variable Item.  No limit on number of this item.
 
-#### Example:
+## Example:
 Simple keyboard (extract) with a single Input Report describing actuated buttons.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Generic Desktop', 'Keyboard']
@@ -245,7 +243,7 @@ usage = ['Generic Desktop', 'Keyboard']
         ...
 ```
 
-##### Plain-text Output:
+### Plain-text Output:
 ```
 05-01....UsagePage(Generic Desktop[1])
 09-06....UsageId(Keyboard[6])
@@ -268,18 +266,18 @@ A1-01....Collection(Application)
 C0.......EndCollection()
 ```
 
-### `logicalCollection`
+# `logicalCollection`
 Groups discrete items to form a composite data-structure. (e.g. a data-buffer and a byte count of the data).  In comparison, a PhysicalCollection represents items from a specific geometric point.
 
 A `[[logicalCollection]]` must have either an associated [`usage`](#usageKey) or [`usageTransform`](#usageTransform) key and at least 1 child section.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `usage` | ✔️ | Usage associated with this Logical Collection.
 | `usageTransform` | ✔️ | (transformed) Usage associated with this Logical Collection.
 
-#### Permitted child sections
+## Permitted child sections
 
 | Section | Description |
 | ---     | ---  |
@@ -289,10 +287,10 @@ A `[[logicalCollection]]` must have either an associated [`usage`](#usageKey) or
 | `physicalCollection` | HID Physical Collection.  No limit on number of this item.
 | `variableItem` | HID Variable Item.  No limit on number of this item.
 
-#### Example:
+## Example:
 Consumer-control device with a Play LED that can indicate On/Blinking/Off, with colors Red/Green/Amber.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Consumer', 'Consumer Control']
@@ -315,7 +313,7 @@ usage = ['Consumer', 'Consumer Control']
                 usageRange = ['LED', 'Indicator Red', 'Indicator Amber']
 ```
 
-##### Plain-text output:
+### Plain-text output:
 ```
 05-0C....UsagePage(Consumer[12])
 09-01....UsageId(Consumer Control[1])
@@ -348,7 +346,7 @@ B1-03........Feature(Constant, Variable, Absolute, NoWrap, Linear, PreferredStat
 C0.......EndCollection()
 ```
 
-### `outputReport`
+# `outputReport`
 Describes a single HID Output Report.  Output Reports describe data sent **to** the Device from the Host for the user.
 
 The Host cna send an Output Report to the Device at any time.
@@ -357,12 +355,12 @@ Can only ever be a child of an `[[applicationCollection]]` section, and can neve
 
 An `[[outputReport]]` must have at least 1 child section.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `id` | ✔️ | Unique id for this report, across all Output Reports of all Application Collections. Will be auto-generated if missing.
 
-#### Permitted child sections
+## Permitted child sections
 
 | Section | Description |
 | ---     | ---  |
@@ -372,10 +370,10 @@ An `[[outputReport]]` must have at least 1 child section.
 | `physicalCollection` | HID Physical Collection.  No limit on number of this item.
 | `variableItem` | HID Variable Item.  No limit on number of this item.
 
-#### Example:
+## Example:
 Simple keyboard (extract) with a single Output Report describing asserted LEDs.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Generic Desktop', 'Keyboard']
@@ -390,7 +388,7 @@ usage = ['Generic Desktop', 'Keyboard']
         ...
 ```
 
-##### Plain-text Output:
+### Plain-text Output:
 ```
 05-01....UsagePage(Generic Desktop[1])
 09-06....UsageId(Keyboard[6])
@@ -410,23 +408,23 @@ A1-01....Collection(Application)
 C0.......EndCollection()
 ```
 
-### `paddingItem`
+# `paddingItem`
 Describes a simple, single field that takes of space in the report but cannot be assigned a value.  This is useful for manual bit alignment of items within a report.
 
 > Should never strictly be necessary to add, as report padding is generated automatically, and [`packingInBytes`](#packinginbytes) can be used for gross alignment.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Additional |
 | ---     | ---      |---         |
 | `sizeInBits` | ❌ |
 
-#### Permitted child sections
+## Permitted child sections
 > No child sections permitted.
 
-#### Example:
+## Example:
 Joystick with a single button.  Without paddingItem, 7bits padding would automatically be added at the end.  Since `[[paddingItem]]` was previously defined, 7bits padding are explicitly added at the start.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Generic Desktop', 'Joystick']
@@ -441,7 +439,7 @@ usage = ['Generic Desktop', 'Joystick']
         logicalValueRange = [0, 1]
 ```
 
-##### Plain-text Output:
+### Plain-text Output:
 ```
 05-01....UsagePage(Generic Desktop[1])
 09-04....UsageId(Joystick[4])
@@ -459,18 +457,18 @@ A1-01....Collection(Application)
 C0.......EndCollection()
 ```
 
-### `physicalCollection`
+# `physicalCollection`
 Groups discrete items that are associated with a specific geometric point. (e.g. X and Y axis on a mouse).
 
 A `[[physicalCollection]]` must have either an associated [`usage`](#usageKey) or [`usageTransform`](#usageTransform) key and at least 1 child section.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `usage` | ✔️ | Usage associated with this Physical Collection.
 | `usageTransform` | ✔️ | (transformed) Usage associated with this Physical Collection.
 
-#### Permitted child sections
+## Permitted child sections
 
 | Section | Description |
 | ---     | ---  |
@@ -480,10 +478,10 @@ A `[[physicalCollection]]` must have either an associated [`usage`](#usageKey) o
 | `physicalCollection` | HID Physical Collection.  No limit on number of this item.
 | `variableItem` | HID Variable Item.  No limit on number of this item.
 
-#### Example
+## Example
 Simple mouse with 3 buttons.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Generic Desktop', 'Mouse']
@@ -510,7 +508,7 @@ usage = ['Generic Desktop', 'Mouse']
             logicalValueRange = [0, 1]
 ```
 
-##### Plain-text output:
+### Plain-text output:
 ```
 05-01....UsagePage(Generic Desktop[1])
 09-02....UsageId(Mouse[2])
@@ -540,12 +538,12 @@ C0...........EndCollection()
 C0.......EndCollection()
 ```
 
-### `settings`
+# `settings`
 Settings for the generation of this descriptor.
 
 Can only ever be a single root section and can never nest or span.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `packingInBytes` | ✔️ | Packs every defined control/item to specified bytes.  Default is off.
@@ -553,13 +551,13 @@ Can only ever be a single root section and can never nest or span.
 | `generateCpp` | ✔️ | Generates C++ output file.  Structs only generated if `packingInBytes` also set.
 | `cppDescriptorName` | ✔️ | C++ variable of generated descriptor byte array.  Default is `hidReportDescriptor`.
 
-#### Permitted child sections
+## Permitted child sections
 > No child sections permitted.
 
-#### Example
+## Example
 Settings section with no `[[applicationCollections]]`
 
-##### Source:
+### Source:
 ```toml
 [[settings]]
 generateCpp = true
@@ -568,19 +566,19 @@ packingInBytes = 2
 optimize = true
 ```
 
-### `unit`
+# `unit`
 Allows the composition of primitive units into new, named units, that can later be referred to.  Newly defined units can also be used to compose additional new units.  See [Custom Units](##custom-units) for more details on creating custom units.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `name` | ❌ | Name of the new unit, must be unique across all units.
 | `<unitName>`| | Name of previously defined unit.
 
-#### Permitted child sections
+## Permitted child sections
 > No child sections permitted.
 
-#### Pre-defined units
+## Pre-defined units
 | Unit | Type |
 |------|--------|
 | `centimeter` | length |
@@ -595,10 +593,10 @@ Allows the composition of primitive units into new, named units, that can later 
 | `ampere` | current |
 | `candela` | luminousity |
 
-#### Example
+## Example
 Sensor that measures weight (in kilograms).
 
-##### Source:
+### Source:
 ```toml
 [[unit]]
 name = 'kilogram'
@@ -615,7 +613,7 @@ usage = ['Sensors', 'Sensor']
         unit = 'kilogram'
 ```
 
-##### Plain-text output:
+### Plain-text output:
 ```
 05-20.......UsagePage(Sensors[32])
 09-01.......UsageId(Sensor[1])
@@ -632,24 +630,24 @@ A1-01.......Collection(Application)
 C0..........EndCollection()
 ```
 
-### `usagePage`
+# `usagePage`
 Defines a new/existing Usage Page for vendor defined Usages.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `id` | ❌ | Id of the new UsagePage, must be unique across all UsagePages.
 | `name` | ❌ | Name of the new UsagePage, must be unique across all UsagePages.
 
-#### Permitted child sections
+## Permitted child sections
 | Section | Description |
 | ---     | ---  |
 | `usage` | New Usage/UsageId belonging to this UsagePage.
 
-#### Example
+## Example
 Vendor device with custom UsagePage and Usages.
 
-##### Source:
+### Source:
 ```toml
 [[usagePage]]
 id = 99
@@ -675,7 +673,7 @@ usage = ['Vendor Usage Page 1', 'Vendor Usage 1']
         sizeInBits = 8
 ```
 
-##### Plain-text output:
+### Plain-text output:
 ```
 05-63....UsagePage(Vendor Usage Page 1[99])
 09-01....UsageId(Vendor Usage 1[1])
@@ -690,23 +688,23 @@ A1-01....Collection(Application)
 C0.......EndCollection()
 ```
 
-### `usage`
+# `usage`
 Defines a Usage/UsageId for a vendor defined UsagePage.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `id` | ❌ | Id of the new Usage/UsageId, must be unique within UsagePage.
 | `name` | ❌ | Name of the new Usage/UsageId, must be unique within UsagePage.
 | `types` | ❌ | Types associated with this Usage/UsageId.
 
-#### Permitted child sections
+## Permitted child sections
 > No child sections permitted.
 
-#### Example
+## Example
 Vendor device with custom UsagePage and Usages.
 
-##### Source:
+### Source:
 ```toml
 [[usagePage]]
 id = 99
@@ -732,7 +730,7 @@ usage = ['Vendor Usage Page 1', 'Vendor Usage 1']
         sizeInBits = 8
 ```
 
-##### Plain-text output:
+### Plain-text output:
 ```
 05-63....UsagePage(Vendor Usage Page 1[99])
 09-01....UsageId(Vendor Usage 1[1])
@@ -747,13 +745,12 @@ A1-01....Collection(Application)
 C0.......EndCollection()
 ```
 
-
-### `variableItem`
+# `variableItem`
 Describes a simple, single data field.  Called Variable, as the value in the report can be any in the defined range (as scoped by `logicalValueRange`, or inferred by `usageRange` or `sizeInBits`).
 
 In comparison, an `arrayItem`, may only be an index (0 -> n-1) into the array of Usages defined by a `usageRange`, hence an Array describes bools/Buttons (i.e. an enumeration), with Usages optionally asserted.
 
-#### Permitted Keys
+## Permitted Keys
 | Key     | Optional | Invalid Combination | Additional |
 | ---     | ---      | ---         | ---         |
 | [`count`](#count) | ✔️ | `usageRange` | Report count of this item.  Defaults to 1 if absent.
@@ -768,13 +765,13 @@ In comparison, an `arrayItem`, may only be an index (0 -> n-1) into the array of
 | `usageTransform` | ✔️ | `usage`, `usageRange` | Usage of the item with a transform applied.
 | `usageUnitMultiplier` | ✔️ | `unit` | Unit multiplier to apply.
 
-#### Permitted child sections
+## Permitted child sections
 > No child sections permitted.
 
-#### Example 1
+## Example 1
 Simple transducer that can send it's serial-number.  Only `usage` and `sizeInBits` are specified.  `count`, `logicalValueRange`, `reportFlags` are inferred.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Digitizers', 'Stylus']
@@ -787,7 +784,7 @@ usage = ['Digitizers', 'Stylus']
         logicalValueRange = 'maxUnsignedSizeRange'
 ```
 
-##### Plain-text Output:
+### Plain-text Output:
 ```
 05-0D.............UsagePage(Digitizers[13])
 09-20.............UsageId(Stylus[32])
@@ -802,10 +799,10 @@ A1-01.............Collection(Application)
 C0................EndCollection()
 ```
 
-#### Example 2
+## Example 2
 Simple consumer-control with 2 buttons; Volume Increment/Decrement.  Only the `usageRange` and `logicalValueRange` are specified.  `count`, `sizeInBits`, `reportFlags` are inferred.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Consumer', 'Consumer Control']
@@ -817,7 +814,7 @@ usage = ['Consumer', 'Consumer Control']
         logicalValueRange = [0, 1]
 ```
 
-##### Plain-text Output:
+### Plain-text Output:
 ```
 05-0C....UsagePage(Consumer[12])
 09-01....UsageId(Consumer Control[1])
@@ -836,10 +833,10 @@ A1-01....Collection(Application)
 C0.......EndCollection()
 ```
 
-#### Example 3
+## Example 3
 Extract of a joystick descriptor, implementing 3 hat switches.  Each 'step' 0-3 (as described by `logicalValueRange`) corresponds to 90° of movement (as described by `unit`).  Total permitted movement is 270°.  `sizeInBits` is inferred.
 
-##### Source:
+### Source:
 ```toml
 [[applicationCollection]]
 usage = ['Generic Desktop', 'Joystick']
@@ -855,7 +852,7 @@ usage = ['Generic Desktop', 'Joystick']
 
         ...
 ```
-##### Plain-text Output:
+### Plain-text Output:
 ```
 05-01.......UsagePage(Generic Desktop[1])
 09-04.......UsageId(Joystick[4])
