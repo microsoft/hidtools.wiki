@@ -21,7 +21,7 @@ key1 = 'string'
 ```
 
 ## Relationship Sections
-Realtionship sections are used to compose relationships between [report items](#report-items).  Each section permits/requires different child sections/keys; refer to individual definitions.
+Relationship sections are used to compose relationships between [report items](#report-items).  Each section permits/requires different child sections/keys; refer to individual definitions.
 - [`applicationCollection`](#applicationcollection)
 - [`logicalCollection`](#logicalcollection)
 - [`physicalCollection`](#physicalcollection)
