@@ -6,7 +6,7 @@ Waratah uses a [TOML-like](https://toml.io/en/) hierarchical language of section
 
 > Waratah is NOT a direct `dt.exe` replacement.  `dt.exe` permits the use of specialized items (e.g. Push/Pop) and non-optimal practices (e.g. ReportSize larger than LogicalMinimum/Maximum).  There are also known bugs in `dt.exe`, that have not been replicated in Waratah.  It is reasonable to think of Waratah as high-level compiler like `C` and `dt.exe` as an assembler.  *No further development of `dt.exe` is planned.*
 
-# Features:
+# Features
 - Human-readable text for easy composition and meaningful source-control management.
 - Inbuilt with all public Usages from [HID Usage Table](https://www.usb.org/sites/default/files/hut1_22.pdf)
 - Composition of custom Vendor Usages.
@@ -27,10 +27,11 @@ Waratah uses a [TOML-like](https://toml.io/en/) hierarchical language of section
 - Inline Usage transformation.
 - Usage Range validation.
 
-# Limitations/Differences to standard TOML:
+# Limitations/Differences to standard TOML
 - Only decimal/float number format supported (not hex/octal/binary)
 
-# Example: Simple mouse with 3 buttons.
+# Example
+Simple mouse with 3 buttons.
 
 ```toml
 [[applicationCollection]]
