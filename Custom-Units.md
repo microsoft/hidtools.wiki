@@ -1,4 +1,4 @@
-All custom units are composed of *unit-dimensions* (i.e. other custom units and [pre-defined-units](#pre-defined-units)).  Pre-defined-units encompass the base-level primitive dimensions of common measurement systems (SI/Imperial).
+All custom units are composed of *unit-dimensions* (i.e. other custom units and pre-defined-units).  Pre-defined-units encompass the base-level primitive dimensions of common measurement systems (SI/Imperial).
 
 Every dimension includes the unit name, a base-10 multiplier and an exponent.
 
