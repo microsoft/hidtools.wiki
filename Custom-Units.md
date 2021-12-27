@@ -5,7 +5,7 @@ Every dimension includes the unit name, a base-10 multiplier and an exponent.
 ```toml
 [[unit]]
 name = '...'
-unitName = [multiplier, exponent]
+unitName = ['multiplier', 'exponent']
 ```
 
 # Example: meter
