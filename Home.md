@@ -33,6 +33,31 @@ Waratah uses a [TOML-like](https://toml.io/en/) hierarchical language of section
 # Example
 Simple mouse with 3 buttons.
 
+```toml
+[[applicationCollection]]
+usage = ['Generic Desktop', 'Mouse']
+
+    [[applicationCollection.inputReport]]
+    id = 1
+
+        [[applicationCollection.inputReport.physicalCollection]]
+        usage = ['Generic Desktop', 'Pointer']
+
+            [[applicationCollection.inputReport.physicalCollection.variableItem]]
+            usage = ['Generic Desktop', 'X']
+            logicalValueRange = [-128, 127]
+            reportFlags = ['relative']
+
+            [[applicationCollection.inputReport.physicalCollection.variableItem]]
+            usage = ['Generic Desktop', 'Y']
+            logicalValueRange = [-128, 127]
+            reportFlags = ['relative']
+
+            [[applicationCollection.inputReport.physicalCollection.variableItem]]
+            usageRange = ['Button', 'Button 1', 'Button 3']
+            logicalValueRange = [0, 1]
+```
+
 ## Plain-text output
 ```
 05-01....UsagePage(Generic Desktop[1])
