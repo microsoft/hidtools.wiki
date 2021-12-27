@@ -33,7 +33,7 @@ Waratah uses a [TOML-like](https://toml.io/en/) hierarchical language of section
 # Example
 Simple mouse with 3 buttons.
 
-#### Plain-text output
+## Plain-text output
 ```
 05-01....UsagePage(Generic Desktop[1])
 09-02....UsageId(Mouse[2])
@@ -63,7 +63,7 @@ C0...........EndCollection()
 C0.......EndCollection()
 ```
 
-#### C++ output
+## C++ output
 ```C++
 #include <memory>
 
