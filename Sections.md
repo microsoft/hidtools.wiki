@@ -596,7 +596,7 @@ Allows the composition of primitive units into new, named units, that can later 
 ## Example
 Sensor that measures weight (in kilograms).
 
-### Source:
+### Source
 ```toml
 [[unit]]
 name = 'kilogram'
@@ -613,7 +613,7 @@ usage = ['Sensors', 'Sensor']
         unit = 'kilogram'
 ```
 
-### Plain-text output:
+### Plain-text output
 ```
 05-20.......UsagePage(Sensors[32])
 09-01.......UsageId(Sensor[1])
