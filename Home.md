@@ -57,3 +57,17 @@ usage = ['Generic Desktop', 'Mouse']
             usageRange = ['Button', 'Button 1', 'Button 3']
             logicalValueRange = [0, 1]
 ```
+
+# Unsupported Features
+
+Currently unsupported (but desirable features).
+
+- String Index Item
+- Designator Item
+- Array Item with non-contiguous Usages
+- Explicit NULL values
+- C++ generation of non-byte-aligned items
+- Hex numbering
+- Discrete Collection types
+- Multi-level optimizations
+- Windows hid.dll compliance and warnings
