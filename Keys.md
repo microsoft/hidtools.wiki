@@ -1,16 +1,15 @@
-
-### `count`
+# `count`
 Semantic meaning dependant on context from encompassing section.
 
-#### Types
+## Types
 | Type | MinValue | MaxValue | Example | Additional |
 |------|--------|--------|------|----------|
 | `int16` | 1 | 2^16 - 1  | `count = 1` |            |
 
-### `cppDescriptorName`
+# `cppDescriptorName`
 C++ variable name given to the descriptor byte array.  Having this name definable, makes it easier for firmware developers to ingest into their products.
 
-#### Types
+## Types
 | Type | Example | Additional |
 |------|-------|----------|
 | `string` | `cppDescriptorName = 'myCustomDescriptorName'` | Can only include characters (Aa-Zz) and digits (0-9), no special characters.  Can sometimes contain spaces. |
@@ -22,20 +21,20 @@ static const uint8_t myCustomDescriptorName [] =
     0x09, 0x01,          // UsageId(Consumer Control[1])
 ```
 
-### `generateCpp`
+# `generateCpp`
 Whether to generate a C++ compatible byte array and supporting structs, or plain-text.
 
 If `packingInBytes` is not set, supporting structs are not defined.
 
-#### Types
+## Types
 | Type | Example | Additional |
 |------|-------|----------|
 | `bool` | `generateCpp = true` | Defaults to true. |
 
-#### Example: 1
+## Example: 1
 `generateCpp == true`, C++ generated.
 
-##### Source:
+### Source:
 ```toml
 [[settings]]
 generateCpp = true
@@ -50,7 +49,7 @@ usage = ['Generic Desktop', 'Joystick']
         logicalValueRange = [0, 3]
 ```
 
-##### C++ Output:
+### C++ Output:
 ```C++
 #include <memory>
 
@@ -70,10 +69,10 @@ static const uint8_t hidReportDescriptor [] =
 };
 ```
 
-#### Example: 2
+## Example: 2
 `generateCpp == false`, plain-text generated.
 
-##### Source:
+### Source:
 ```toml
 [[settings]]
 generateCpp = false
@@ -87,7 +86,7 @@ usage = ['Generic Desktop', 'Joystick']
         usage = ['Generic Desktop', 'Hat Switch']
         logicalValueRange = [0, 3]
 ```
-##### Plain-text Output:
+### Plain-text Output:
 ```
 05-01....UsagePage(Generic Desktop[1])
 09-04....UsageId(Joystick[4])
@@ -104,68 +103,68 @@ A1-01....Collection(Application)
 C0.......EndCollection()
 ```
 
-### `id`
+# `id`
 Specifies the id of the section defined.  Must be unique across sections of that type.
 
-#### Types
+## Types
 | Type | MinValue | MaxValue | Example | Additional |
 |------|--------|--------|-------|----------|
 | `int16` | 1 | 2^16 - 1  | `id = 1` |            |
 | `int32` | 1 | 2^32 - 1  | `id = 12345` |            |
 
-### `logicalValueRange`
+# `logicalValueRange`
 Describes the Logical Range (min/max) of an item.  This is the permitted range of values than can be sent in a report control.  The Logical Range can never exceed the hard-boundaries imposed by the associated bit size.
 
 For the simplicity of cross platform support, the min/max values supported are of a signed 32bit integer (int32).  While HID can support an unsigned 32bit integer (uint32), not all platforms can interpret this value correctly.
 
 When absent from sections, will default to `maxSignedSizeRange`, inferring actual range from `sizeInBits`.
 
-#### Types
+## Types
 | Type | MinValue | MaxValue | Example | Additional |
 |------|--------|--------|-------|----------|
 | `int32[2]` | [-2^31, x] | [x, 2^31 - 1]  | `logicalValueRange = [0, 255]` | Min is always 1st value, Max always 2nd. |
 | `maxSignedSizeRange` | | | `logicalValueRange = 'maxSignedSizeRange'` | Logical range is inferred as largest signed range permitted by `sizeInBits` |
 | `maxUnsignedSizeRange` |  | | `logicalValueRange = 'maxUnsignedSizeRange'` | Logical range is interred as largest unsigned range permitted by `sizeInBits` |
 
-### `name`
+# `name`
 Semantic meaning dependant on context from encompassing section.
 
-#### Types
+## Types
 | Type | Example | Additional |
 |------|-------|----------|
 | `string` | `name = 'SampleName1'` | Can only include characters (Aa-Zz) and digits (0-9), no special characters.  Can sometimes contain spaces. |
 
-### `optimize`
+# `optimize`
 Whether to optimize descriptor generation for the most compact/condensed size.  Redundant GlobalItems are removed and MainItems/LocalItems condensed where possible.  Optimized/non-optimized descriptors are functionally identical, and report controls have identical attributes.
 
 Debugging descriptor generation is the only expected `false` use case.
 
-#### Types
+## Types
 | Type | Example | Additional |
 |------|-------|----------|
 | `bool` | `optimize = true` | Defaults to `true`. |
 
-### `physicalValueRange`
+# `physicalValueRange`
 Describes the Physical Range (min/max) of an item.  This is used to calculate the offset/scaling factor to the value sent in the report, who's bounds are described by `logicalValueRange`
 
 For the simplicity of cross platform support, the min/max values supported of a signed 32bit integer (int32).  While HID can support an unsigned 32bit integer (uint32), not all platforms can interpret this value correctly.
 
-#### Types
+## Types
 | Type | MinValue | MaxValue | Example | Additional |
 |------|--------|--------|-------|----------|
 | `int32[2]` | [-2^31, x] | [x, 2^31 - 1]  | `physicalValueRange = [0, 10000]` | Min is always 1st value, Max always 2nd. |
 
-### `packingInBytes`
+# `packingInBytes`
 Describes the number of bytes that all controls will be packed/aligned to. (e.g. if set to 2, all controls will be padded (as needed) to be sized to multiples of 16bits)
 
 Currently, C++ struct generation will only be performed if this is set to a non-zero value.
 
-#### Types
+## Types
 | Type | MinValue | MaxValue | Example | Additional |
 |------|--------|--------|-------|----------|
 | `int` | 1 | 4  | `packingInBytes = 1` | Valid values, 1, 2 and 4 |
 
-### `reportFlags`
+# `reportFlags`
 Array of flags to apply to the `variableItem`/`arrayItem`.  *Note: Not all flags can apply to every item type or for every report type.*
 
 Every flag has an alternate, which describes the opposite meaning if present.
@@ -174,7 +173,7 @@ Every flag has an alternate, which describes the opposite meaning if present.
 |------|--------|--------|
 | `string[]` | `reportFlags = ['data', 'absolute']` | Refer to table below for invalid combinations. |
 
-#### Flags
+## Flags
 | Flag             | Alternate        | Default | Input Items | Output Items | Feature Items | Description                                                                                                                      |
 |------------------|------------------|---------|-----|------|-------|----------------------------------------------------------------------------------------------------------------------------------------------------|
 | Data             | Constant         |  ✔️  |  ✔️  |  ✔️  |  ✔️  | Item defines report fields that contain modifiable device data                                                                                     |
@@ -194,7 +193,7 @@ Every flag has an alternate, which describes the opposite meaning if present.
 | BitField         | BufferedBytes    |  ✔️  |  ❌(Array)  |  ✔️  |  ✔️  | Indicates the value should be interpreted as a numeric value                                                                                       |
 | BufferedBytes    | BitField         |  ❌  |  ❌(Array)  |  ✔️  |  ✔️  | Indicates the value should be interpreted as a series of opaque bits                                                                               |
 
-### `sizeInBits`
+# `sizeInBits`
 Size of the item in bits.
 
 > Note: HID permits items to be fractional-byte sizes (e.g. 2, 27), to decrease report size.
@@ -203,17 +202,17 @@ Size of the item in bits.
 |------|--------|--------|-------|
 | `int` | 1       | 32       | `sizeInBits = 4` |
 
-### <a id="unitKey"></a>`unit`
+# <a id="unitKey"></a>`unit`
 Specifies a unit to be associated with the item.
 
 > Cannot be used in conjunction with [`usageUnitMultiplier`](#usageUnitMultiplier)
 
-#### Types
+## Types
 | Type | Example | Additional |
 |------|-------|----------|
 | `string` | `unit = 'centimeter'` | Must be a unit either predefined, or newly composed |
 
-#### Pre-defined units
+## Pre-defined units
 | Unit | Type |
 |------|--------|
 | `centimeter` | length |
@@ -230,15 +229,15 @@ Specifies a unit to be associated with the item.
 
 Additonal units may be defined by composing these primitives together (via [`unit`](#unit) section).
 
-### `types`
+# `types`
 Usage types to associate with a newly defined Usage (via [`usage`](#usage) section).
 
-#### Types
+## Types
 | Type | Example | Additional |
 |------|-------|----------|
 | `string[]` | `types = ['DV', 'SV']` | Must be composed of pre-defined types. |
 
-#### Pre-defined Usage Types
+## Pre-defined Usage Types
 | Usage Type | Description | Kind
 |------|--------|--------|
 | `LC` | Linear Control | Button |
@@ -259,50 +258,50 @@ Usage types to associate with a newly defined Usage (via [`usage`](#usage) secti
 | `US` | Usage Switch | Collection |
 | `UM` | Usage Modifier | Collection |
 
-### `usageTransform`
+# `usageTransform`
 Transforms a single Usage to be a combination of the two delcared Usages.  Functionally, this ORs the UsageIds together.  This is used extensively by Sensors, which uses modifiers (e.g. `Modifier: Change Sensitivity Absolute`).
 
 All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://www.usb.org/sites/default/files/hut1_22.pdf)
 
-#### Types
+## Types
 | Type | Example |
 |------|-------|
 | `string[3]` | `usageTransform = ['Sensors', 'Data Field: Angular Velocity', 'Modifier: Change Sensitivity Absolute']` |
 
-### `usageRange`
+# `usageRange`
 Describes a contiguous range of Usages within a specific UsagePage.
 
 Usages can be either described with integers or with strings.  Formats cannot be intermixed within a single key.
 
 All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://www.usb.org/sites/default/files/hut1_22.pdf)
 
-#### Types
+## Types
 | Type | Example | Additional |
 |------|--------|--------|
 | `string[2]` | `usageRange = ['Button', 'Button 1', 'Button 10']` | Smallest UsageId must always precede larger UsageId |
 | `uint16[2]` | `usageRange = [9, 1, 10]` | Smallest UsageId must always precede larger UsageId |
 
-### <a id="usageKey"></a>`usage`
+# <a id="usageKey"></a>`usage`
 Describes a specific Usage within a UsagePage.
 
 Usages can be either described with integers or with strings.  Formats cannot be intermixed within a single key.
 
 All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://www.usb.org/sites/default/files/hut1_22.pdf)
 
-#### Types
+## Types
 | Type | Example | Additional |
 |------|--------|--------|
 | `string[2]` | `usage = ['Button', 'Button 1']` | UsagePage always precedes the UsageId |
 | `uint16[2]` | `usage = [9, 1]` | UsagePage always precedes the UsageId |
 
-### `usageUnitMultiplier`
+# `usageUnitMultiplier`
 Alternative to [`unit`](#unitKey), where the unit explcitly defined with the Usage is maintained, but a multiplier is applied by the Host on the control's reported value.  This allows the description of numbers larger than an `int32` and of non-decimal, fractional values.
 
 > Cannot be used in conjunction with [`unit`](#unitKey)
 
 Value must always be a multiple of 10
 
-#### Types
+## Types
 | Type | MinValue | MaxValue | Example |
 |------|--------|--------|-------|
 | `float` | 0.00000001 | 10000000.0 | `usageUnitMultiplier = 1000.0` |
