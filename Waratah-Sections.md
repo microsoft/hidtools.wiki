@@ -230,15 +230,18 @@ usage = ['Generic Desktop', 'Keyboard']
 
     [[applicationCollection.inputReport]]
 
+        # Special buttons
+        #
+        # N.B. Windows applies special buttons only to subsequent keys, so
+        # must appear in report beforehand.
+        [[applicationCollection.inputReport.variableItem]]
+        usageRange = ['Keyboard/Keypad', 'Keyboard LeftControl', 'Keyboard Right GUI']
+        logicalValueRange = [0, 1]
+
         # Regular Buttons
         [[applicationCollection.inputReport.arrayItem]]
         usageRange = ['Keyboard/Keypad', 'ErrorRollOver', 'Keyboard Application']
         count = 8
-
-        # Special buttons
-        [[applicationCollection.inputReport.variableItem]]
-        usageRange = ['Keyboard/Keypad', 'Keyboard LeftControl', 'Keyboard Right GUI']
-        logicalValueRange = [0, 1]
 
         ...
 ```
@@ -250,19 +253,19 @@ usage = ['Generic Desktop', 'Keyboard']
 A1-01....Collection(Application)
 85-01........ReportId(1)
 05-07........UsagePage(Keyboard/Keypad[7])
-19-01........UsageIdMin(ErrorRollOver[1])
-29-65........UsageIdMax(Keyboard Application[101])
-15-01........LogicalMinimum(1)
-25-65........LogicalMaximum(101)
-95-08........ReportCount(8)
-75-07........ReportSize(7)
-81-00........Input(Data, Array, Absolute, NoWrap, Linear, PreferredState, NoNullPosition, BitField)
 19-E0........UsageIdMin(Keyboard LeftControl[224])
 29-E7........UsageIdMax(Keyboard Right GUI[231])
 15-00........LogicalMinimum(0)
 25-01........LogicalMaximum(1)
+95-08........ReportCount(8)
 75-01........ReportSize(1)
 81-02........Input(Data, Variable, Absolute, NoWrap, Linear, PreferredState, NoNullPosition, BitField)
+19-01........UsageIdMin(ErrorRollOver[1])
+29-65........UsageIdMax(Keyboard Application[101])
+15-01........LogicalMinimum(1)
+25-65........LogicalMaximum(101)
+75-07........ReportSize(7)
+81-00........Input(Data, Array, Absolute, NoWrap, Linear, PreferredState, NoNullPosition, BitField)
 C0.......EndCollection()
 ```
 
