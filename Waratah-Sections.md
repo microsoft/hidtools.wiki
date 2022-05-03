@@ -412,7 +412,7 @@ C0.......EndCollection()
 ```
 
 # `paddingItem`
-Describes a simple, single field that takes of space in the report but cannot be assigned a value.  This is useful for manual bit alignment of items within a report.
+Describes a simple, single field that takes up space in the report but cannot be assigned a value.  This is useful for manual bit alignment of items within a report.
 
 > Should never strictly be necessary to add, as report padding is generated automatically, and [`packingInBytes`](#packinginbytes) can be used for gross alignment.
 
