@@ -139,7 +139,6 @@ Currently unsupported (but desirable features).
 - Array Item with non-contiguous Usages
 - Explicit NULL values
 - C++ generation of non-byte-aligned items
-- Hex numbering
 - Discrete Collection types
 - Multi-level optimizations
 - Windows hid.dll compliance and warnings
