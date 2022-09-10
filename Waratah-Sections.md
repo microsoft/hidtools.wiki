@@ -142,6 +142,7 @@ A `[[featureReport]]` must have at least 1 child section.
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `id` | ✔️ | Unique id for this report, across all Feature Reports of all Application Collections. Will be auto-generated if missing.
+| `name` | ✔️ | Generated code variable name.  If absent, one will be (poorly) generated.
 
 ## Permitted child sections
 
@@ -209,6 +210,7 @@ An `[[inputReport]]` must have at least 1 child section.
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `id` | ✔️ | Unique id for this report, across all Input Reports of all Application Collections. Will be auto-generated if missing.
+| `name` | ✔️ | Generated code variable name.  If absent, one will be (poorly) generated.
 
 ## Permitted child sections
 
@@ -362,6 +364,7 @@ An `[[outputReport]]` must have at least 1 child section.
 | Key     | Optional | Description |
 | ---     | ---      | ---         |
 | `id` | ✔️ | Unique id for this report, across all Output Reports of all Application Collections. Will be auto-generated if missing.
+| `name` | ✔️ | Generated code variable name.  If absent, one will be (poorly) generated.
 
 ## Permitted child sections
 
