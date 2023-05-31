@@ -82,9 +82,9 @@ usage = ['Lighting And Illumination', 'LampArray']
 ```
 
 # `arrayItem`
-Describes a value that's an index into an array of Usages (i.e. an enumeration).  A non-zero value means the Usage at that index is asserted.  Since only assertion of a Usage is expressible, the  effective type of each Usage is a bool/Button.
+Describes a value that's an index into an array of Usages (i.e. an enumeration).  A non-zero value means the Usage at that index is asserted.  Since only assertion of a Usage is expressible, the effective type of each Usage is a bool/Button.
 
-When `count` > 1, multiple Usages can be asserted simultaneously, with each value specifying a different index in the `usageRange`.
+When `count` > 1, multiple Usages can be asserted simultaneously, with each value specifying a different index in the `usageRange` or `usages`.
 
 ## Permitted Keys
 | Key     | Optional | Additional |
@@ -92,13 +92,14 @@ When `count` > 1, multiple Usages can be asserted simultaneously, with each valu
 | [`count`](#count) | ✔️ | Report count of this item.  Defaults to 1 if absent.
 | `name` | ✔️ | Generated code variable name.  If absent, one will be (poorly) generated.
 | `reportFlags` | ✔️ | If absent, default flags used.
-| `usageRange` | ❌ | Usages to include in this array.  Must be contiguous.
+| `usageRange` | ✔️ | Usages to include in this array.  Must be contiguous.
+| `usages` | ✔️ | Usages to include in this array.  Need not be contiguous.
 
 ## Permitted child sections
 > No child sections permitted.
 
 ## Example
-Simple Consumer Control device with a set of mechanically-linked radio buttons (i.e. can only assert a single button at a time, and assertion clears other buttons).  Here only one of three values will be asserted: Media Select Computer, Media Select DVD, or Media Select WWW.
+Simple Consumer Control device with 2 sets of mechanically-linked radio buttons (i.e. can only assert a single button at a time, and assertion clears other buttons).  For the first, only one of three values will be asserted: Media Select Computer, Media Select DVD, or Media Select WWW.  For the second, only one of two values will be asserted: AL Email Reader, AL Calculator.
 
 ### Source
 ```toml
@@ -109,6 +110,11 @@ usage = ['Consumer', 'Consumer Control']
 
         [[applicationCollection.inputReport.arrayItem]]
         usageRange = ['Consumer', 'Media Select Computer', 'Media Select WWW']
+
+    [[applicationCollection.inputReport]]
+
+        [[applicationCollection.inputReport.arrayItem]]
+        usages = [ ['Consumer', 'AL Email Reader'], ['Consumer', 'AL Calculator'] ]
 ```
 
 ### Plain-text output
