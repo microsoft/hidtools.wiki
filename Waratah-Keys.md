@@ -294,6 +294,20 @@ All Usages (strings/integers) are the same as defined in the public [HID Usage T
 | `string[2]` | `usage = ['Button', 'Button 1']` | UsagePage always precedes the UsageId |
 | `uint16[2]` | `usage = [9, 1]` | UsagePage always precedes the UsageId |
 
+# `usages`
+Describes an array of (not-necessarily contiguous) Usages.  Usages may be from different UsagePages
+
+Usages can be either described with integers or with strings.  Formats cannot be intermixed within a single key.
+
+All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://usb.org/hid)
+
+## Types
+| Type | Example | 
+|------|--------|
+| `string[2][]` | `usages = [ ['Consumer', 'AL Email Reader'], ['Consumer', 'AL Calculator'], ['Button', 'Button 3'] ]` |
+| `uint16[2][]` | `usages = [ [0xC, 0x18A], [0xC, 0x192], [0x9, 0x3] ]` |
+
+
 # `usageUnitMultiplier`
 Alternative to [`unit`](#unitKey), where the unit explcitly defined with the Usage is maintained, but a multiplier is applied by the Host on the control's reported value.  This allows the description of numbers larger than an `int32` and of non-decimal, fractional values.
 
