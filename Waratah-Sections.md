@@ -562,6 +562,7 @@ Can only ever be a single root section and can never nest or span.
 | `optimize` | ✔️ | Performs optimization on descriptor.  Default is true
 | `generateCpp` | ✔️ | Generates C++ output file.  Structs only generated if `packingInBytes` also set.
 | `cppDescriptorName` | ✔️ | C++ variable of generated descriptor byte array.  Default is `hidReportDescriptor`.
+| `cppDescriptorVariableModifier` | ✔️ | C++ variable modifier of generated descriptor byte array.  Absent by default.
 
 ## Permitted child sections
 > No child sections permitted.
@@ -572,10 +573,12 @@ Settings section with no `[[applicationCollections]]`
 ### Source
 ```toml
 [[settings]]
-generateCpp = true
-cppDescriptorName = 'exampleDescriptorName'
 packingInBytes = 2
 optimize = true
+generateCpp = true
+cppDescriptorName = 'exampleDescriptorName'
+cppDescriptorVariableModifier = 'PROGMEM'
+
 ```
 
 # `unit`
