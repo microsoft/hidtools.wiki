@@ -21,6 +21,22 @@ static const uint8_t myCustomDescriptorName [] =
     0x09, 0x01,          // UsageId(Consumer Control[1])
 ```
 
+# `cppDescriptorVariableModifier`
+C++ variable modifier given to the descriptor byte array.  Having this definable, makes it easier for firmware developers to specify memory type.  (e.g. for Arduino devices, it would be common to define this as `PROGMEM` such the descriptor is stored in (the much larger) flash memory (rather than SRAM))
+
+## Types
+| Type | Example | Additional |
+|------|-------|----------|
+| `string` | `cppDescriptorVariableModifier = 'myCustomDescriptorVariableModifier'` | Can only include characters (Aa-Zz) and digits (0-9), no special characters. |
+
+```C++
+static const myCustomDescriptorVariableModifier uint8_t myCustomDescriptorName [] = 
+{
+    0x05, 0x0C,          // UsagePage(Consumer[12])
+    0x09, 0x01,          // UsageId(Consumer Control[1])
+```
+
+
 # `generateCpp`
 Whether to generate a C++ compatible byte array and supporting structs, or plain-text.
 
