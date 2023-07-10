@@ -261,7 +261,7 @@ Usage types to associate with a newly defined Usage (via [`usage`](#usage) secti
 | `MC` | Momentary Control | Button |
 | `OSC` | One-shot Control | Button |
 | `RTC` | Retrigger Control | Button |
-| `Sel` | Seletor | Data |
+| `Sel` | Selector | Data |
 | `SV` | Static Value | Data |
 | `SF` | Static Flag | Data |
 | `DV` | Dynamic Value | Data |
@@ -274,10 +274,78 @@ Usage types to associate with a newly defined Usage (via [`usage`](#usage) secti
 | `US` | Usage Switch | Collection |
 | `UM` | Usage Modifier | Collection |
 
+# `usageRelation`
+Links multiple reports together under within a single PhysicalCollection.  This exists only as a back-compat for Sensors, so may may only be used for 'Sensors' Usages.
+
+## Types
+| Type | Example |
+|------|-------|
+| `string[2]` | `usageRelation = ['Sensors', 'Biometric: Human Presence']` |
+
+
+## Example: 1
+`usageRelation`, C++ generated.
+
+### Source:
+```toml
+[[applicationCollection]]
+usage = ['Sensors', 'Sensor']
+
+        [[applicationCollection.featureReport]]
+        usageRelation = ['Sensors', 'Biometric: Human Presence']
+
+            [[applicationCollection.featureReport.logicalCollection]]
+            usage = ['Sensors', 'Property: Sensor Connection Type']
+
+                [[applicationCollection.featureReport.logicalCollection.arrayItem]]
+                usageRange = ['Sensors', 'Connection Type: PC Integrated', 'Connection Type: PC External']
+
+        [[applicationCollection.inputReport]]
+        usageRelation = ['Sensors', 'Biometric: Human Presence']
+
+            [[applicationCollection.inputReport.logicalCollection]]
+            usage = ['Sensors', 'Event: Sensor State']
+
+                [[applicationCollection.inputReport.logicalCollection.arrayItem]]
+                usageRange = ['Sensors', 'Sensor State: Undefined', 'Sensor State: Error']
+```
+
+### C++ Output:
+```C++
+static const uint8_t hidReportDescriptor [] = 
+{
+    0x05, 0x20,          // UsagePage(Sensors[0x0020])
+    0x09, 0x01,          // UsageId(Sensor[0x0001])
+    0xA1, 0x01,          // Collection(Application)
+    0x09, 0x11,          //     UsageId(Biometric: Human Presence[0x0011])
+    0xA1, 0x00,          //     Collection(Physical)
+    0x85, 0x01,          //         ReportId(1)
+    0x0A, 0x09, 0x03,    //         UsageId(Property: Sensor Connection Type[0x0309])
+    0xA1, 0x02,          //         Collection(Logical)
+    0x1A, 0x30, 0x08,    //             UsageIdMin(Connection Type: PC Integrated[0x0830])
+    0x2A, 0x32, 0x08,    //             UsageIdMax(Connection Type: PC External[0x0832])
+    0x15, 0x01,          //             LogicalMinimum(1)
+    0x25, 0x03,          //             LogicalMaximum(3)
+    0x95, 0x01,          //             ReportCount(1)
+    0x75, 0x08,          //             ReportSize(8)
+    0xB1, 0x00,          //             Feature(Data, Array, Absolute, NoWrap, Linear, PreferredState, NoNullPosition, NonVolatile, BitField)
+    0xC0,                //         EndCollection()
+    0x0A, 0x01, 0x02,    //         UsageId(Event: Sensor State[0x0201])
+    0xA1, 0x02,          //         Collection(Logical)
+    0x1A, 0x00, 0x08,    //             UsageIdMin(Sensor State: Undefined[0x0800])
+    0x2A, 0x06, 0x08,    //             UsageIdMax(Sensor State: Error[0x0806])
+    0x25, 0x07,          //             LogicalMaximum(7)
+    0x81, 0x00,          //             Input(Data, Array, Absolute, NoWrap, Linear, PreferredState, NoNullPosition, BitField)
+    0xC0,                //         EndCollection()
+    0xC0,                //     EndCollection()
+    0xC0,                // EndCollection()
+};
+```
+
 # `usageTransform`
 Transforms a single Usage to be a combination of the two delcared Usages.  Functionally, this ORs the UsageIds together.  This is used extensively by Sensors, which uses modifiers (e.g. `Modifier: Change Sensitivity Absolute`).
 
-All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://www.usb.org/sites/default/files/hut1_22.pdf)
+All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://www.usb.org/sites/default/files/hut1_4.pdf)
 
 ## Types
 | Type | Example |
