@@ -218,32 +218,6 @@ Size of the item in bits.
 |------|--------|--------|-------|
 | `int` | 1       | 32       | `sizeInBits = 4` |
 
-# <a id="unitKey"></a>`unit`
-Specifies a unit to be associated with the item.
-
-> Cannot be used in conjunction with [`usageUnitMultiplier`](#usageUnitMultiplier)
-
-## Types
-| Type | Example | Additional |
-|------|-------|----------|
-| `string` | `unit = 'centimeter'` | Must be a unit either predefined, or newly composed |
-
-## Pre-defined units
-| Unit | Type |
-|------|--------|
-| `centimeter` | length |
-| `inch` | length |
-| `radians` | length |
-| `degrees` | length |
-| `gram` | mass |
-| `slug` | mass |
-| `second` | time |
-| `kelvin` | temperature |
-| `fahrenheit` | temperature |
-| `ampere` | current |
-| `candela` | luminousity |
-
-Additonal units may be defined by composing these primitives together (via [`unit`](#unit) section).
 
 # `types`
 Usage types to associate with a newly defined Usage (via [`usage`](#usage) section).
@@ -273,6 +247,33 @@ Usage types to associate with a newly defined Usage (via [`usage`](#usage) secti
 | `CP` | Physical Collection | Collection |
 | `US` | Usage Switch | Collection |
 | `UM` | Usage Modifier | Collection |
+
+# <a id="unitKey"></a>`unit`
+Specifies a unit to be associated with the item.
+
+> Cannot be used in conjunction with [`usageUnitMultiplier`](#usageUnitMultiplier)
+
+## Types
+| Type | Example | Additional |
+|------|-------|----------|
+| `string` | `unit = 'centimeter'` | Must be a unit either predefined, or newly composed |
+
+## Pre-defined units
+| Unit | Type |
+|------|--------|
+| `centimeter` | length |
+| `inch` | length |
+| `radians` | length |
+| `degrees` | length |
+| `gram` | mass |
+| `slug` | mass |
+| `second` | time |
+| `kelvin` | temperature |
+| `fahrenheit` | temperature |
+| `ampere` | current |
+| `candela` | luminousity |
+
+Additonal units may be defined by composing these primitives together (via [`unit`](#unit) section).
 
 # `usageRelation`
 Links multiple reports together under within a single PhysicalCollection.  This exists only as a back-compat for Sensors, so may may only be used for 'Sensors' Usages.
