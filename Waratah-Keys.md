@@ -276,7 +276,7 @@ Specifies a unit to be associated with the item.
 Additonal units may be defined by composing these primitives together (via [`unit`](#unit) section).
 
 # `usageRelation`
-Links multiple reports together under within a single PhysicalCollection.  This exists only as a back-compat for Sensors, so may may only be used for 'Sensors' Usages.
+Links multiple reports together within a single PhysicalCollection.  This exists only as a back-compat for Sensors, so may may only be used for 'Sensors' Usages.
 
 ## Types
 | Type | Example |
