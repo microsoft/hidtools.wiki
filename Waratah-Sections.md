@@ -563,7 +563,7 @@ Can only ever be a single root section and can never nest or span.
 | ---     | ---      | ---         |
 | `packingInBytes` | ✔️ | Packs every defined control/item to specified bytes.  Default is off.
 | `optimize` | ✔️ | Performs optimization on descriptor.  Default is true
-| `generateCpp` | ✔️ | Generates C++ output file.  Structs only generated if `packingInBytes` also set.
+| `outputformat` | ✔️ | Specifices output format type (e.g. Plaintext/C++).  Structs only generated if `packingInBytes` also set.
 | `cppDescriptorName` | ✔️ | C++ variable of generated descriptor byte array.  Default is `hidReportDescriptor`.
 | `cppDescriptorVariableModifier` | ✔️ | C++ variable modifier of generated descriptor byte array.  Absent by default.
 
@@ -578,7 +578,7 @@ Settings section with no `[[applicationCollections]]`
 [[settings]]
 packingInBytes = 2
 optimize = true
-generateCpp = true
+outputformat = 'Cpp'
 cppDescriptorName = 'exampleDescriptorName'
 cppDescriptorVariableModifier = 'PROGMEM'
 

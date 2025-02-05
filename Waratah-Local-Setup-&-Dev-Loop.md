@@ -23,7 +23,7 @@ Descriptor size 53 (bytes)
 # `simpleKeyboard.wara`
 ```toml
 [[settings]]
-generateCpp = false
+outputformat = 'PlainText'
 
 [[applicationCollection]]
 usage = ['Generic Desktop', 'Keyboard']
