@@ -428,7 +428,7 @@ static const uint8_t hidReportDescriptor [] =
 # `usageTransform`
 Transforms a single Usage to be a combination of the two delcared Usages.  Functionally, this ORs the UsageIds together.  This is used extensively by Sensors, which uses modifiers (e.g. `Modifier: Change Sensitivity Absolute`).
 
-All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://www.usb.org/sites/default/files/hut1_4.pdf)
+All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://usb.org/sites/default/files/hut1_6.pdf)
 
 ## Types
 | Type | Example |
@@ -440,7 +440,7 @@ Describes a contiguous range of Usages within a specific UsagePage.
 
 Usages can be either described with integers or with strings.  Formats cannot be intermixed within a single key.
 
-All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://www.usb.org/sites/default/files/hut1_22.pdf)
+All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://usb.org/sites/default/files/hut1_6.pdf)
 
 ## Types
 | Type | Example | Additional |
@@ -453,7 +453,7 @@ Describes a specific Usage within a UsagePage.
 
 Usages can be either described with integers or with strings.  Formats cannot be intermixed within a single key.
 
-All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://www.usb.org/sites/default/files/hut1_22.pdf)
+All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://usb.org/sites/default/files/hut1_6.pdf)
 
 ## Types
 | Type | Example | Additional |
@@ -466,7 +466,7 @@ Describes an array of (not-necessarily contiguous) Usages.  Usages may be from d
 
 Usages can be either described with integers or with strings.  Formats cannot be intermixed within a single key.
 
-All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://usb.org/hid)
+All Usages (strings/integers) are the same as defined in the public [HID Usage Table (HUT)](https://usb.org/sites/default/files/hut1_6.pdf)
 
 ## Types
 | Type | Example | 
