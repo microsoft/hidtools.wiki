@@ -566,6 +566,7 @@ Can only ever be a single root section and can never nest or span.
 | `outputformat` | ✔️ | Specifices output format type (e.g. Plaintext/C++).  Structs only generated if `packingInBytes` also set.
 | `cppDescriptorName` | ✔️ | C++ variable of generated descriptor byte array.  Default is `hidReportDescriptor`.
 | `cppDescriptorVariableModifier` | ✔️ | C++ variable modifier of generated descriptor byte array.  Absent by default.
+| `permitcustomvariableitemsize` | ✔️ | Permits VariableItem sizeInBits to be different than that calculated by logicalValueRange.  Useful when porting legacy descriptors.  Default is false.
 
 ## Permitted child sections
 > No child sections permitted.
@@ -776,7 +777,7 @@ In comparison, an `arrayItem`, may only be an index (0 -> n-1) into the array of
 | `physicalValueRange` | ✔️ | | 
 | `name` | ✔️ | | Generated code variable name.  If absent, one will be (poorly) generated.
 | `reportFlags` | ✔️ | | If absent, default flags used.
-| `sizeInBits` | ✔️ | | If absent, defaults to minimum bits required to describe `logicalValueRange`.
+| `sizeInBits` | ✔️ | | If absent, defaults to minimum bits required to describe `logicalValueRange`.  May be specified along with `logicalValueRange` when `permitcustomvariableitemsize` setting asserted.
 | `unit` | ✔️ | `usageUnitMultiplier` | Discrete unit to apply to item.
 | `usage` | ✔️ | `usageRange`, `usageTransform` | Usage of the item.
 | `usageRange` | ✔️ | `usage`, `usageTransform` | Shortcut to defining many `variableItem`s in a contiguous Usage range.  `count` is calculated from the number of Usages in the range.
