@@ -286,8 +286,8 @@ Every flag has an alternate, which describes the opposite meaning if present.
 | NoPreferredState | PreferredState   |  ❌  |  ❌(Array)  |  ✔️  |  ✔️  | Indicates the underlying control does not have a preferred state (e.g. toggle-button)                                                              |
 | NoNullPosition   | Nullstate        |  ✔️  |  ❌(Array)  |  ✔️  |  ✔️  | Indicates any value of this field is meaningful                                                                                                    |
 | NullState        | NoNullPosition   |  ❌  |  ❌(Array)  |  ✔️  |  ✔️  | Indicates any value outside of the LogicalMin/Max is a logical null-value                                                                          |
-| NonVolatile      | Volatile         |  ✔️  |  ❌  |  ✔️  |  ✔️  | Indicates the value shouldn't/cannot be changed by the Host                                                                                        |
-| Volatile         | NonVolatile      |  ❌  |  ❌  |  ✔️  |  ✔️  | Indicates the value can change with or without Host interaction                                                                                    |
+| NonVolatile      | Volatile         |  ✔️  |  ❌  |  ✔️  |  ✔️  | Indicates the value may only be changed by the Host (never by the Device)                                                                                        |
+| Volatile         | NonVolatile      |  ❌  |  ❌  |  ✔️  |  ✔️  | Indicates the value can be changed by both the Host and the Device (i.e. without Host interaction)                                                                                    |
 | BitField         | BufferedBytes    |  ✔️  |  ❌(Array)  |  ✔️  |  ✔️  | Indicates the value should be interpreted as a numeric value                                                                                       |
 | BufferedBytes    | BitField         |  ❌  |  ❌(Array)  |  ✔️  |  ✔️  | Indicates the value should be interpreted as a series of opaque bits                                                                               |
 
